@@ -1,0 +1,315 @@
+/* ============================================
+   CROSSCLOUDAI GYM T1 - ANIMATIONS CSS
+   Scroll-to-Top, Hover Effects, Transitions, Scroll-Lift
+   ============================================ */
+
+/* ============================================
+   SCROLL-TO-TOP BUTTON
+   Positioned on LEFT side (opposite of AI widget)
+   ============================================ */
+.scroll-to-top {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: var(--z-scroll-top);
+    width: 50px;
+    height: 50px;
+    background: var(--high-voltage-orange);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--matte-black);
+    font-size: 20px;
+    box-shadow: 0 4px 15px rgba(196, 16, 32, 0.14);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all var(--transition-medium);
+}
+
+.scroll-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.scroll-to-top:hover {
+    background: var(--electric-yellow);
+    color: var(--matte-black);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(140, 10, 20, 0.6);
+}
+
+.scroll-to-top:focus-visible {
+    outline: 3px solid var(--electric-yellow);
+    outline-offset: 3px;
+}
+
+/* Mobile: Adjust for safe area */
+@media (max-width: 768px) {
+    .scroll-to-top {
+        bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+        left: 16px;
+        width: 44px;
+        height: 44px;
+        font-size: 16px;
+    }
+}
+
+/* ============================================
+   HERO ANIMATIONS
+   ============================================ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 4px 20px rgba(196, 16, 32, 0.12); }
+    50% { box-shadow: 0 4px 50px rgba(196, 16, 32, 0.24); }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.6s ease forwards;
+}
+
+.animate-slide-left {
+    animation: slideInLeft 0.8s ease forwards;
+}
+
+.animate-slide-right {
+    animation: slideInRight 0.8s ease forwards;
+}
+
+.animate-delay-1 { animation-delay: 0.1s; opacity: 0; }
+.animate-delay-2 { animation-delay: 0.2s; opacity: 0; }
+.animate-delay-3 { animation-delay: 0.3s; opacity: 0; }
+.animate-delay-4 { animation-delay: 0.4s; opacity: 0; }
+.animate-delay-5 { animation-delay: 0.5s; opacity: 0; }
+
+/* ============================================
+   HOVER EFFECTS - All Interactive Elements
+   ============================================ */
+.interactive {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.interactive:hover {
+    transform: scale(1.02);
+}
+
+.card-hover {
+    transition: all var(--transition-medium);
+}
+
+.card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(196, 16, 32, 0.07);
+}
+
+/* Glow effect on hover */
+.glow-hover {
+    position: relative;
+}
+
+.glow-hover::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(45deg, var(--high-voltage-orange), var(--electric-yellow));
+    opacity: 0;
+    z-index: -1;
+    transition: opacity var(--transition-medium);
+    filter: blur(12px);
+}
+
+.glow-hover:hover::after {
+    opacity: 0.4;
+}
+
+/* ============================================
+   PILL NAV SCROLL-LIFT ANIMATION
+   ============================================ */
+.pill-nav {
+    will-change: transform, backdrop-filter;
+}
+
+.pill-nav.scrolled {
+    animation: navShrink 0.3s ease forwards;
+}
+
+@keyframes navShrink {
+    from {
+        backdrop-filter: blur(12px);
+    }
+    to {
+        backdrop-filter: blur(24px);
+    }
+}
+
+/* ============================================
+   SECTION REVEAL ON SCROLL
+   ============================================ */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================
+   BUTTON STATES
+   ============================================ */
+.btn-loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.btn-loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid transparent;
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   TRUST BAR COUNTER ANIMATION
+   ============================================ */
+@keyframes countUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.trust-item {
+    animation: countUp 0.6s ease forwards;
+}
+
+.trust-item:nth-child(1) { animation-delay: 0.1s; }
+.trust-item:nth-child(2) { animation-delay: 0.2s; }
+.trust-item:nth-child(3) { animation-delay: 0.3s; }
+.trust-item:nth-child(4) { animation-delay: 0.4s; }
+
+/* ============================================
+   AI WIDGET ANIMATIONS
+   ============================================ */
+@keyframes widgetBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes typingDot {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-6px); }
+}
+
+.typing-indicator span {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--high-voltage-orange);
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: typingDot 1.4s ease-in-out infinite;
+}
+
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+/* ============================================
+   IMAGE LAZY LOAD FADE
+   ============================================ */
+img {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+img[data-src] {
+    opacity: 0;
+}
+
+/* ============================================
+   FOCUS VISIBLE - Accessibility
+   ============================================ */
+:focus-visible {
+    outline: 3px solid var(--electric-yellow);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
